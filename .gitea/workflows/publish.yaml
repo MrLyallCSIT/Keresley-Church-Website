@@ -26,7 +26,7 @@ jobs:
           port: 22
           uploads: |
             ${{ vars.GIT_FOLDER_MAIN }} => ${{ vars.SSH_FOLDER_BETA }}
-          delete: 'true'
+          delete: 'false'
           ignore: |
             *.git
             */**/*git*
@@ -39,7 +39,7 @@ jobs:
           port: 22
           uploads: |
             ${{ vars.GIT_FOLDER_ARCHIVE }} => ${{ vars.SSH_FOLDER_ARCHIVE }}
-          delete: 'true'
+          delete: 'false'
           ignore: |
             *.git
             */**/*git*
