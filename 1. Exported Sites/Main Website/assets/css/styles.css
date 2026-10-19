@@ -1,0 +1,67 @@
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+.py-5 {
+  padding-top: 1rem !important;
+  padding-bottom: 2rem !important;
+}
+
+#contactBar {
+  border-bottom: 1px solid rgba(45,45,45,.1);
+  background-color: #eaeaea;
+  transition: all .2s;
+  height: 2.5em;
+}
+
+.contact-link {
+  color: #787878;
+}
+
+.contact-link-footer {
+  background: #FFFFFF;
+  color: rgba(var(--bs-primary-rgb));
+  /*border-radius: 50% !important;*/
+  margin-right: 3.5px;
+}
+
+.contact-link-footer:hover, .contact-link-footer:focus {
+  color: #FFFFFF;
+  background: #3F3F3F;
+}
+
+.page-header {
+  margin-bottom: 12px !important;
+}
+
+#top:hover, #top:focus {
+  color: #FFFFFF;
+  background: #bd0000;
+}
+
+.bg-primary-gradient {
+  background: linear-gradient(135deg, rgb(240, 245, 255), rgb(255, 240, 240));
+}
+
+.team-cards {
+  margin: 0px 7.5px;
+}
+
+.contact-link-text {
+  text-decoration: underline;
+  color: white !important;
+}
+
+.contact-link-text:hover {
+  font-weight: bold;
+}
+
+.site-header {
+  background: #eaeaea;
+}
+
+.site-logo {
+  max-height: 3em;
+  max-width: 3em;
+}
+
