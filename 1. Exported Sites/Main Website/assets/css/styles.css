@@ -31,7 +31,7 @@
 }
 
 .page-header {
-  margin-bottom: 12px !important;
+  margin-bottom: 1em;
 }
 
 #top:hover, #top:focus {
@@ -63,5 +63,10 @@
 .site-logo {
   max-height: 3em;
   max-width: 3em;
+}
+
+.page-content {
+  padding-top: 1.5em;
+  padding-bottom: 1em;
 }
 
