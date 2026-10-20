@@ -70,3 +70,21 @@
   padding-bottom: 1em;
 }
 
+.embed-container {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  overflow: hidden;
+  padding-top: 0.5em;
+}
+
+.embed-container iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.browser-agent {
+  padding-top: 1em;
+}
+

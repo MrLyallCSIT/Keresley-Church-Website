@@ -10,10 +10,13 @@
         <loc>https://www.keresley.church/churchyard/test.html</loc>
     </url>
     <url>
-        <loc>https://www.keresley.church/404.html</loc>
+        <loc>https://www.keresley.church/contact.html</loc>
     </url>
     <url>
-        <loc>https://www.keresley.church/contact.html</loc>
+        <loc>https://www.keresley.church/error-example.html</loc>
+    </url>
+    <url>
+        <loc>https://www.keresley.church/error-master.html</loc>
     </url>
     <url>
         <loc>https://www.keresley.church/</loc>
