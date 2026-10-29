@@ -1,24 +1,78 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
     <url>
+        <loc>https://www.keresley.church/about-us/exploring-faith.html</loc>
+    </url>
+    <url>
+        <loc>https://www.keresley.church/about-us/history.html</loc>
+    </url>
+    <url>
         <loc>https://www.keresley.church/about-us/safeguarding.html</loc>
+    </url>
+    <url>
+        <loc>https://www.keresley.church/about-us/services-and-prayer.html</loc>
     </url>
     <url>
         <loc>https://www.keresley.church/about-us/team.html</loc>
     </url>
     <url>
+        <loc>https://www.keresley.church/about-us/your-first-visit.html</loc>
+    </url>
+    <url>
+        <loc>https://www.keresley.church/churchyard/maintenance.html</loc>
+    </url>
+    <url>
+        <loc>https://www.keresley.church/churchyard/overview.html</loc>
+    </url>
+    <url>
         <loc>https://www.keresley.church/churchyard/test.html</loc>
     </url>
     <url>
-        <loc>https://www.keresley.church/contact.html</loc>
+        <loc>https://www.keresley.church/life-events/baptisms-christenings.html</loc>
     </url>
     <url>
-        <loc>https://www.keresley.church/error-example.html</loc>
+        <loc>https://www.keresley.church/life-events/funerals-memorials.html</loc>
+    </url>
+    <url>
+        <loc>https://www.keresley.church/life-events/weddings.html</loc>
+    </url>
+    <url>
+        <loc>https://www.keresley.church/support/giving.html</loc>
+    </url>
+    <url>
+        <loc>https://www.keresley.church/support/volunteer.html</loc>
+    </url>
+    <url>
+        <loc>https://www.keresley.church/venue-hire/church-hall.html</loc>
+    </url>
+    <url>
+        <loc>https://www.keresley.church/venue-hire/galilee-room.html</loc>
+    </url>
+    <url>
+        <loc>https://www.keresley.church/venue-hire/pit-stop.html</loc>
+    </url>
+    <url>
+        <loc>https://www.keresley.church/whats-on/church-hall.html</loc>
+    </url>
+    <url>
+        <loc>https://www.keresley.church/whats-on/pit-stop.html</loc>
+    </url>
+    <url>
+        <loc>https://www.keresley.church/whats-on/regular-activities.html</loc>
+    </url>
+    <url>
+        <loc>https://www.keresley.church/whats-on/uniformed-groups.html</loc>
+    </url>
+    <url>
+        <loc>https://www.keresley.church/contact.html</loc>
     </url>
     <url>
         <loc>https://www.keresley.church/error-master.html</loc>
     </url>
     <url>
         <loc>https://www.keresley.church/</loc>
+    </url>
+    <url>
+        <loc>https://www.keresley.church/standard.html</loc>
     </url>
 </urlset>
