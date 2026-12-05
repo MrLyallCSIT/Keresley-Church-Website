@@ -34,11 +34,6 @@
   margin-bottom: 1em;
 }
 
-#top:hover, #top:focus {
-  color: #FFFFFF;
-  background: #bd0000;
-}
-
 .bg-primary-gradient {
   background: linear-gradient(135deg, rgb(240, 245, 255), rgb(255, 240, 240));
 }
@@ -118,5 +113,215 @@
 .first-visit-image-small {
   height: 9em;
   width: 9em;
+}
+
+/* Desktop only: hover works ONLY when the collapsed mobile menu is NOT open */
+
+@media (hover: hover) {
+  .navbar-collapse:not(.show) .dropdown:hover > .dropdown-menu {
+    display: block;
+    margin-top: 0;
+  }
+}
+
+@media (hover: hover) {
+  .navbar-collapse:not(.show) .dropdown-menu .dropend > .dropdown-menu, .navbar-collapse:not(.show) .dropdown-menu .dropdown > .dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 100%;
+    margin-top: 0;
+    margin-left: 0;
+  }
+}
+
+@media (hover: hover) {
+  .navbar-collapse:not(.show) .dropdown-menu .dropend:hover > .dropdown-menu, .navbar-collapse:not(.show) .dropdown-menu .dropdown:hover > .dropdown-menu {
+    display: block;
+  }
+}
+
+/* Mobile/collapsed menu styling: clean left border instead of nested boxes */
+
+.navbar-collapse.show .dropdown-menu {
+  border: none;
+  border-left: 2px solid #dee2e6;
+  border-radius: 0;
+  box-shadow: none;
+  background-color: transparent;
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  margin: 0.25rem 0 0.5rem 0.5rem;
+}
+
+.navbar-collapse.show .dropdown-item {
+  padding: 0.4rem 0.75rem;
+}
+
+#seasonal-popup.modal.fade, .modal-backdrop.fade {
+  transition: opacity 0.3s ease-in-out !important;
+}
+
+#seasonal-popup.modal.fade .modal-dialog {
+  transition: transform 0.8s ease-out !important;
+}
+
+.seasonal-menu {
+  color: var(--bs-primary);
+  font-weight: bold;
+}
+
+.whats-on-images {
+  height: 30em;
+}
+
+.events-images-medium {
+  height: 25em;
+  width: auto;
+}
+
+.exploring-faith-images-small {
+  height: 9em;
+  width: 9em;
+}
+
+.uniformed-groups-images {
+  height: 12em;
+  width: auto;
+}
+
+.exploring-faith-images-large {
+  height: 15em;
+  width: 15em;
+}
+
+.events-images-small {
+  height: 20em;
+  width: auto;
+}
+
+.events-images-x-large {
+  height: 35em;
+}
+
+.events-images-large {
+  height: 30em;
+  width: auto;
+}
+
+.bs-icon {
+  --bs-icon-size: .75rem;
+  display: flex;
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
+  font-size: var(--bs-icon-size);
+  width: calc(var(--bs-icon-size) * 2);
+  height: calc(var(--bs-icon-size) * 2);
+  color: var(--bs-primary);
+}
+
+.bs-icon-md {
+  --bs-icon-size: 1.5rem;
+}
+
+.bs-icon-xl {
+  --bs-icon-size: 2.5rem;
+}
+
+.bs-icon.bs-icon-primary {
+  color: var(--bs-white);
+  background: var(--bs-primary);
+}
+
+.bs-icon.bs-icon-circle {
+  border-radius: 50%;
+}
+
+.main-menu {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  flex-wrap: nowrap;
+  align-content: center;
+  justify-content: center;
+  flex-direction: row;
+}
+
+.digital-charter {
+  max-height: 360.562px;
+}
+
+.digital-charter-placeholder {
+  height: 360.562px;
+}
+
+.footer-logo {
+  max-height: 10em;
+}
+
+.footer-links {
+  border-right-style: solid;
+}
+
+.team-cards {
+  margin-bottom: 15px;
+}
+
+.safeguarding-contacts {
+  margin-bottom: 0;
+}
+
+.joined-card-left {
+  border-bottom-right-radius: 0px !important;
+  border-bottom-left-radius: 0px !important;
+}
+
+.joined-card-right {
+  border-bottom-left-radius: 0px !important;
+  border-bottom-right-radius: 0px !important;
+}
+
+.joined-card-bottom {
+  border-top-left-radius: 0px !important;
+  border-top-right-radius: 0px !important;
+}
+
+.map {
+  height: 500px;
+}
+
+.contact-details-card {
+  background: var(--bs-body-bg);
+  height: 500px;
+}
+
+.contact-logo {
+  height: 10em;
+}
+
+.contact-parking {
+  margin-top: 12px;
+}
+
+.secondary-card {
+  padding-top: 1em;
+}
+
+.sub-heading {
+  color: var(--bs-primary);
+}
+
+.home-banner {
+  background: linear-gradient(rgba(35,35,35,0.5), rgba(35,35,35,0.5)), url("/assets/img/st-thomas-church-tower.webp?h=5d6cd25701b778e6cbab395637710e88") center / cover;
+  height: 500px;
+}
+
+.home-text {
+  margin-top: 24px;
+}
+
+.whats-on-heading {
+  font-size: 1.6rem;
+  margin-bottom: 0px!important;
 }
 

@@ -112,3 +112,20 @@
   --bs-btn-disabled-border-color: #007bff;
 }
 
+.scroll-top-btn {
+  --scroll-top-offset: 10px;
+  display: none;
+  position: fixed;
+  right: var(--scroll-top-offset);
+  bottom: var(--scroll-top-offset);
+  left: var(--scroll-top-offset);
+  width: fit-content;
+  line-height: 1;
+  padding: var(--bs-btn-padding-y);
+  z-index: 9900;
+}
+
+.scroll-top-btn.scroll-top-btn-show {
+  display: block;
+}
+
