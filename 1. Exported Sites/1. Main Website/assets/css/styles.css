@@ -325,3 +325,15 @@
   margin-bottom: 0px!important;
 }
 
+.footer-link {
+  text-decoration-color: white;
+}
+
+.navbar-thin {
+  padding: 2px 8px;
+}
+
+.policy-links {
+  --bs-navbar-padding-y: 0rem;
+}
+
