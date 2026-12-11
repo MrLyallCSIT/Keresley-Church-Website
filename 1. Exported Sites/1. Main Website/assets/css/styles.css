@@ -175,7 +175,7 @@
 }
 
 .events-images-medium {
-  height: 25em;
+  height: 25em !important;
   width: auto;
 }
 
@@ -200,7 +200,7 @@
 }
 
 .events-images-x-large {
-  height: 35em;
+  height: 35em!important;
 }
 
 .events-images-large {
@@ -336,4 +336,24 @@
 .policy-links {
   --bs-navbar-padding-y: 0rem;
 }
+
+/* Keeps the floated carousel from collapsing mid-fade */
+
+.float-end .carousel {
+  width: 350px;
+  max-width: 100%;
+}
+
+/* Forces smooth crossfade on all fade carousels */
+
+.carousel-fade .carousel-item {
+  opacity: 0;
+  transition: opacity 0.6s ease-in-out !important;
+}
+
+.carousel-fade .carousel-item.active, .carousel-fade .carousel-item-next.carousel-item-start, .carousel-fade .carousel-item-prev.carousel-item-end {
+  opacity: 1;
+}
+
+/* Locks image sizing so mixed portrait/landscape photos don't jump */
 
