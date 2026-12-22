@@ -83,7 +83,6 @@
 
 .history-list {
   list-style-type: square;
-  text-decoration: underline;
   color: RGBA(var(--bs-primary-rgb),var(--bs-link-opacity,1))!important;
   text-decoration-color: RGBA(var(--bs-primary-rgb),var(--bs-link-underline-opacity,1))!important;
   font-weight: 600;
@@ -93,6 +92,7 @@
   color: RGBA(var(--bs-primary-rgb),var(--bs-link-opacity,1))!important;
   text-decoration-color: RGBA(var(--bs-primary-rgb),var(--bs-link-underline-opacity,1))!important;
   font-weight: 600;
+  text-decoration: underline;
 }
 
 ::selection {
