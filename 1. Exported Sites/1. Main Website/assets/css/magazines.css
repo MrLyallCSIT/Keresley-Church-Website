@@ -1,0 +1,110 @@
+/* Smoothly slide the year sub-pills row open/closed */
+
+.mag-year-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.3s ease, opacity 0.25s ease, margin-top 0.3s ease;
+  margin-top: 0;
+}
+
+.mag-year-drawer.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin-top: 0.75rem;
+}
+
+.mag-year-drawer-inner {
+  overflow: hidden;
+  background-color: var(--bs-tertiary-bg);
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius-lg);
+  padding: 0 0.75rem;
+  transition: padding 0.3s ease;
+}
+
+.mag-year-drawer.is-open .mag-year-drawer-inner {
+  padding: 0.75rem;
+}
+
+/* Pill styling aligned with Bootstrap colour scheme */
+
+.mag-decade-btn, .mag-year-btn {
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.mag-year-btn.is-gap {
+  border-style: dashed;
+}
+
+/* Fade-in animation when cards are shown/filtered */
+
+@keyframes magFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mag-item.mag-animate {
+  animation: magFadeIn 0.28s ease forwards;
+}
+
+/* Subtle card hover using Bootstrap variables */
+
+.mag-item .card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.mag-item .card:hover {
+  transform: translateY(-2px);
+  border-color: var(--bs-primary-border-subtle);
+}
+
+/* Smooth fade-in for the PDF modal lightbox */
+
+#pdfModal.fade .modal-dialog {
+  transition: transform 0.25s ease-out, opacity 0.25s ease-out;
+  transform: scale(0.97);
+}
+
+#pdfModal.show .modal-dialog {
+  transform: scale(1);
+}
+
+/* Force decade pills to use your theme's primary red instead of Bootstrap's default blue */
+
+#decadePills {
+  --bs-nav-link-color: var(--bs-primary);
+  --bs-nav-link-hover-color: var(--bs-primary);
+  --bs-nav-pills-link-active-bg: var(--bs-primary);
+  --bs-nav-pills-link-active-color: #fff;
+}
+
+#decadePills .nav-link.active {
+  background-color: var(--bs-primary) !important;
+  color: #fff !important;
+}
+
+.mag-cover-img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: top center;
+  border-bottom: 1px solid var(--bs-border-color);
+  cursor: pointer;
+}
+
+#magPagination {
+  --bs-pagination-color: var(--bs-primary);
+  --bs-pagination-hover-color: var(--bs-primary);
+  --bs-pagination-focus-color: var(--bs-primary);
+  --bs-pagination-active-bg: var(--bs-primary);
+  --bs-pagination-active-border-color: var(--bs-primary);
+  --bs-pagination-active-color: #fff;
+}
+

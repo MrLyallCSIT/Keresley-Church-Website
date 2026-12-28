@@ -1,0 +1,231 @@
+html {
+  scroll-behavior: smooth;
+}
+
+.timeline-center {
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+/* Vertical timeline line starting at the first dot and ending at the Present Day badge */
+
+.timeline-center::before {
+  content: "";
+  position: absolute;
+  top: 1.5rem;
+  bottom: 1.5rem;
+  left: 1rem;
+  border-left: 2px solid var(--bs-border-color);
+}
+
+/* Timeline dots */
+
+.timeline-center .dot {
+  position: absolute;
+  left: 1rem;
+  top: 1.5rem;
+  width: 1rem;
+  height: 1rem;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: var(--bs-primary);
+  border: 3px solid var(--bs-body-bg);
+  z-index: 2;
+}
+
+/* Keep cards safely stacked on mobile */
+
+.timeline-center > .row {
+  margin-bottom: 1.5rem !important;
+  scroll-margin-top: 90px;
+}
+
+/* Make column wrappers positioning anchors for connectors */
+
+.timeline-center > .row > [class*="col-"] {
+  position: relative;
+}
+
+/* Mobile: connector line from left dot into the card */
+
+.timeline-center > .row > [class*="col-"]::before {
+  content: "";
+  position: absolute;
+  top: 2rem;
+  left: 1rem;
+  width: 2rem;
+  border-top: 2px solid var(--bs-primary);
+  z-index: 1;
+}
+
+/* Mobile: small pointer triangle on the left edge of the card */
+
+.timeline-center > .row > [class*="col-"]::after {
+  content: "";
+  position: absolute;
+  top: calc(2rem - 6px);
+  left: calc(3rem - 12px);
+  border-width: 6px;
+  border-style: solid;
+  border-color: transparent var(--bs-card-bg, #fff) transparent transparent;
+  filter: drop-shadow(-1px 0 0 rgba(0, 0, 0, 0.12));
+  z-index: 2;
+}
+
+/* Clip the zoomed image cleanly inside the card */
+
+.timeline-center .card {
+  overflow: hidden;
+}
+
+/* Card banner image with smooth hover zoom */
+
+.timeline-card-img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+  cursor: zoom-in;
+}
+
+.timeline-center .card:hover .timeline-card-img {
+  transform: scale(1.08);
+}
+
+/* "Present Day" end cap */
+
+.timeline-end {
+  position: relative;
+  text-align: left;
+  padding-left: 1rem;
+  transform: translateX(-1rem);
+  z-index: 2;
+}
+
+.timeline-end-badge {
+  display: inline-block;
+  padding: 0.45rem 1.25rem;
+  border-radius: 50rem;
+  background: var(--bs-primary);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.03em;
+  border: 4px solid var(--bs-body-bg);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* Fixed right-side decade jump navigation */
+
+.timeline-decade-nav {
+  position: fixed;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1030;
+  display: none;
+  flex-direction: column;
+  gap: 0.25rem;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  padding: 0.5rem 0.4rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  max-height: 80vh;
+  overflow-y: auto;
+  opacity: 0.35;
+  transition: opacity 0.25s ease;
+}
+
+.timeline-decade-nav a {
+  display: block;
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--bs-secondary-color, #6c757d);
+  text-decoration: none;
+  text-align: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.timeline-decade-nav a:hover, .timeline-decade-nav a.active {
+  background-color: var(--bs-primary);
+  color: #fff;
+}
+
+.timeline-decade-nav:hover, .timeline-decade-nav:focus-within {
+  opacity: 1;
+}
+
+/* Desktop (md and up) */
+
+@media (min-width: 768px) {
+  .timeline-center::before, .timeline-center .dot {
+    left: 50%;
+  }
+}
+
+/* Apply proportional year-based spacing */
+
+@media (min-width: 768px) {
+  .timeline-center > .row {
+    margin-bottom: var(--year-gap, 1.5rem) !important;
+  }
+}
+
+/* Left-side cards (no offset-md-6): connect right to center dot */
+
+@media (min-width: 768px) {
+  .timeline-center > .row > .col-md-6:not(.offset-md-6)::before {
+    left: auto;
+    right: 0;
+    width: 1.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .timeline-center > .row > .col-md-6:not(.offset-md-6)::after {
+    left: auto;
+    right: calc(1.5rem - 12px);
+    border-color: transparent transparent transparent var(--bs-card-bg, #fff);
+    filter: drop-shadow(1px 0 0 rgba(0, 0, 0, 0.12));
+  }
+}
+
+/* Right-side cards (has offset-md-6): connect left to center dot */
+
+@media (min-width: 768px) {
+  .timeline-center > .row > .col-md-6.offset-md-6::before {
+    left: 0;
+    right: auto;
+    width: 1.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .timeline-center > .row > .col-md-6.offset-md-6::after {
+    left: calc(1.5rem - 12px);
+    right: auto;
+    border-color: transparent var(--bs-card-bg, #fff) transparent transparent;
+    filter: drop-shadow(-1px 0 0 rgba(0, 0, 0, 0.12));
+  }
+}
+
+@media (min-width: 768px) {
+  .timeline-end {
+    text-align: center;
+    padding-left: 0;
+    transform: none;
+  }
+}
+
+/* Show decade nav on tablets/desktops */
+
+@media (min-width: 768px) {
+  .timeline-decade-nav {
+    display: flex;
+  }
+}
+

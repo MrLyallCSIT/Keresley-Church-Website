@@ -355,5 +355,7 @@
   opacity: 1;
 }
 
-/* Locks image sizing so mixed portrait/landscape photos don't jump */
+a[data-bs-toggle="modal"], a[data-pdf-url] {
+  cursor: pointer;
+}
 

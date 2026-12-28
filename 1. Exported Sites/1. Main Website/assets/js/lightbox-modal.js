@@ -16,6 +16,22 @@ document.addEventListener('DOMContentLoaded', function() {
     var currentUrl = '';
     var currentFilename = 'document.pdf';
 
+    function resetModalScroll() {
+        if (!pdfModal) return;
+        pdfModal.scrollTop = 0;
+
+        var modalBody = pdfModal.querySelector('.modal-body');
+        if (modalBody) modalBody.scrollTop = 0;
+        if (pdfContainer) pdfContainer.scrollTop = 0;
+
+        // Catch any other scrollable wrapper inside the modal
+        pdfModal.querySelectorAll('*').forEach(function(el) {
+            if (el.scrollTop > 0) {
+                el.scrollTop = 0;
+            }
+        });
+    }
+
     function renderPages(pdf, scale) {
         if (pdfSpinner) pdfSpinner.classList.remove('d-none');
         if (pdfContainer) {
@@ -49,6 +65,7 @@ document.addEventListener('DOMContentLoaded', function() {
         Promise.all(pagePromises).then(function() {
             if (pdfSpinner) pdfSpinner.classList.add('d-none');
             if (pdfContainer) pdfContainer.classList.remove('invisible');
+            resetModalScroll();
         });
     }
 
@@ -82,8 +99,11 @@ document.addEventListener('DOMContentLoaded', function() {
             pdfDownloadBtn.disabled = true;
 
             fetch(currentUrl)
-                .then(response => response.blob())
-                .then(blob => {
+                .then(function(response) {
+                    if (!response.ok) throw new Error('HTTP ' + response.status);
+                    return response.blob();
+                })
+                .then(function(blob) {
                     var blobUrl = window.URL.createObjectURL(blob);
                     var a = document.createElement('a');
                     a.style.display = 'none';
@@ -92,18 +112,21 @@ document.addEventListener('DOMContentLoaded', function() {
                     document.body.appendChild(a);
                     a.click();
 
-                    window.URL.revokeObjectURL(blobUrl);
-                    document.body.removeChild(a);
+                    // Delay cleanup so the browser has time to start the download
+                    setTimeout(function() {
+                        window.URL.revokeObjectURL(blobUrl);
+                        document.body.removeChild(a);
+                    }, 1000);
+
                     pdfDownloadBtn.innerHTML = originalText;
                     pdfDownloadBtn.disabled = false;
                 })
-                .catch(err => {
-                    console.error('Download failed', err);
-                    pdfDownloadBtn.innerHTML = 'Download Failed';
-                    setTimeout(() => {
-                        pdfDownloadBtn.innerHTML = originalText;
-                        pdfDownloadBtn.disabled = false;
-                    }, 3000);
+                .catch(function(err) {
+                    console.error('Download failed:', err);
+                    // Fallback: open directly in a new tab
+                    window.open(currentUrl, '_blank');
+                    pdfDownloadBtn.innerHTML = originalText;
+                    pdfDownloadBtn.disabled = false;
                 });
         });
     }
@@ -156,6 +179,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Modal Trigger Handler
     function handleModalShow(event) {
+        resetModalScroll();
+
         var triggerLink = event.relatedTarget;
         if (!triggerLink) {
             console.error('Modal was opened without a trigger element (event.relatedTarget is null).');
@@ -181,7 +206,16 @@ document.addEventListener('DOMContentLoaded', function() {
 
         currentScale = 1.5;
         currentPdf = null;
-        currentFilename = currentUrl.substring(currentUrl.lastIndexOf('/') + 1) || 'document.pdf';
+        if (newTitle) {
+            // Replace any characters that aren't allowed in Windows/Mac filenames, and swap en-dash for a standard hyphen
+            var safeTitle = newTitle
+                .replace(/–/g, '-')
+                .replace(/[<>:"/\\|?*]+/g, '')
+                .trim();
+            currentFilename = safeTitle.toLowerCase().endsWith('.pdf') ? safeTitle : safeTitle + '.pdf';
+        } else {
+            currentFilename = currentUrl.substring(currentUrl.lastIndexOf('/') + 1) || 'document.pdf';
+        }
 
         if (pdfSpinner) pdfSpinner.classList.remove('d-none');
         if (pdfContainer) {
@@ -217,22 +251,26 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Attach listener (supports both Bootstrap 5 and Bootstrap 4)
+    // Attach listeners (supports both Bootstrap 5 and Bootstrap 4)
     if (pdfModal) {
         if (typeof window.jQuery !== 'undefined' && typeof window.bootstrap === 'undefined') {
             window.jQuery(pdfModal).on('show.bs.modal', handleModalShow);
+            window.jQuery(pdfModal).on('shown.bs.modal', resetModalScroll);
+            window.jQuery(pdfModal).on('hidden.bs.modal', resetModalScroll);
         } else {
             pdfModal.addEventListener('show.bs.modal', handleModalShow);
+            pdfModal.addEventListener('shown.bs.modal', resetModalScroll);
+            pdfModal.addEventListener('hidden.bs.modal', resetModalScroll);
         }
     }
 });
 
 window.addEventListener('load', function () {
-  const modalEl = document.getElementById('seasonal-popup');
-  if (modalEl && !modalEl.classList.contains('d-none')) {
-    const myModal = new bootstrap.Modal(modalEl);
-    setTimeout(function () {
-      myModal.show();
-    }, 150);
-  }
+    const modalEl = document.getElementById('seasonal-popup');
+    if (modalEl && !modalEl.classList.contains('d-none')) {
+        const myModal = new bootstrap.Modal(modalEl);
+        setTimeout(function () {
+            myModal.show();
+        }, 150);
+    }
 });
